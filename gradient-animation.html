@@ -1,0 +1,184 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Animation-Gradient</title>
+    <style>
+      body {
+        margin-bottom: 1000px;
+        background-color:lightgrey;
+      }
+      .box1,
+      .box2,
+      .box3,
+      .box4,
+      .box5,
+      .box6 {
+        margin-top: 40px;
+        background-color: blue;
+        width: 300px;
+        height: 300px;
+        text-align: center;
+        color: white;
+        font-family: Courier New;
+        font-size: 20px;
+        padding: 5px;
+        display:inline-block;
+        vertical-align:top;
+        margin-left:50px;
+      }
+      .box1 {
+        background: linear-gradient(to top right, blue 20%, red);
+      }
+      .box1:hover {
+        background: linear-gradient(to bottom right, blue, red);
+      }
+      .box2 {
+        background: linear-gradient(
+          25deg,
+          blue 66%,
+          red,
+          blue,
+          red,
+          blue,
+          red,
+          blue
+        );
+      }
+
+      .box2:hover {
+        background: linear-gradient(
+          25deg,
+          blue,
+          red,
+          blue,
+          red,
+          blue,
+          red,
+          blue 34%
+        );
+      }
+      .box3 {
+        background: linear-gradient(
+          70deg,
+          rgb(5, 255, 50) 45%,
+          rgb(255, 69, 97) 45% 55%,
+          cyan
+        );
+      }
+      .box3:hover {
+        background: linear-gradient(
+          -70deg,
+          rgb(5, 255, 50),
+          rgb(255, 69, 97) 45% 55%,
+          cyan 55%
+        );
+      }
+      /* if you write % then there is no need to mention 0% and 100% but in px you have to mention it it... */
+      .box4 {
+        color: black;
+        font-weight: 700;
+        background: repeating-linear-gradient(
+          to top left,
+          lightblue 0px 10px,
+          lightpink 30px 40px,
+          lightblue 60px 61px
+        );
+      }
+      .box4:hover {
+        background: linear-gradient(250deg, rgba(255, 0, 0, 0.1), red);
+      }
+
+      .box5 {
+        /* repeating-radial-gradient(); will repeat but i didn't use because it didn't look good.. */
+        background: radial-gradient(
+          /* circle at top/bottom/left/right/top left/bottom right/90%(from left) 10%(from top) etc... */
+          farthest-corner at 30% 40%/*these two values define the starting point of it width,height*/,
+          /* closest-side/closest-corner/farthest-corner/farthest-side at .... */
+          red 1%,
+          blue 85%
+        );
+      }
+      .box5:hover {
+        background: radial-gradient(
+          farthest-corner at 100px 100px,
+          red 15%,
+          yellow 85%
+        );
+      }
+      .box6:hover {
+        background: conic-gradient(from 45deg,red,orange,yellow,rgb(0, 191, 255), blue);
+      }
+      .box6{
+        background:conic-gradient(from 25deg at 30% 50%,darkblue,blue,skyblue,lightblue,lightpink,white);
+        font-size:25px;
+      }
+      p{
+        font-family:Times New Roman;
+        font-size:7vh;
+        font-weight:bolder;
+        text-align:center;
+        color:transparent;
+        background:linear-gradient(to right,red,blue,cyan,orange);
+        display:inline;
+        position:absolute;/*position relative only helps to add position abosolute other than that it has no effect */
+        left:400px;
+        top:800px;
+        background-clip:text;/*clips background to text shape size*/
+        -webkit-background-clip:text;/*so it works on all websites*/
+        /* -webkit-text-stroke:2px white; */
+        background-size:300%;
+        animation: nameaa 4s linear/*ease in/ ease out/ease*/ infinite;
+      }
+      @keyframes nameaa{
+        /*you can also add 0%{finter:hue-rotate(0deg);}-- but no need and nickname importnat from=0%=from and to=100%=to*/
+        100%{
+          filter:hue-rotate(360deg);
+        }
+      }
+      .animated{
+        width:900px;
+        height:400px;
+        background:linear-gradient(55deg,red,orange,yellow,lightgreen,skyblue,blue,darkblue,blue,red,orange,yellow,lightgreen);
+        position:absolute;
+        top:1200px;
+        left:400px;
+        border:20px solid white;
+        border-radius:80px;
+        background-size:500%;/*definately the background widht, height is going to increase but animation will help us to show all the parts which are hidden i think you understand */
+        animation: gradi 8s linear infinite;
+      }
+      @keyframes gradi{
+        0%/*at what point of animation*/{
+          background-position:0% 0%;/*what part of background will be shown width,height*/
+        }
+        50%{
+          background-position:50% 0%;
+        }
+        100%{
+          background-position:100% 0%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="box1">linear-gradient(to top right,red,blue);</div>
+    <div class="box2">linear-gradient(25deg, blue, red, blue);</div>
+    <div class="box3">
+      linear-gradient(70deg, rgb(5, 255, 50), rgb(255, 69, 97) 45% 55%, cyan);
+    </div>
+    <div class="box4">
+      repeating-linear-gradient( to top left, lightblue 0px 10px, lightpink 30px
+      40px, lightblue 60px 61px );
+    </div>
+    <div class="box5">
+      radial-gradient( farthest-corner at 100px 100px, red 1%, blue 85%);
+    </div>
+    <div class="box6">conic-gradient(from 25deg at 30% 50%,blue,red);</div>
+    <!-- <br><i><span><strong><bold> -->
+    <p>Asmit & Brishank</p>
+
+
+    <div class="animated">
+    </div>
+  </body>
+</html>
