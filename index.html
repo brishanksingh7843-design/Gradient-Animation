@@ -5,7 +5,7 @@
     <style>
       body {
         margin-bottom: 1000px;
-        background-color:lightgrey;
+        background-color: lightgrey;
       }
       .box1,
       .box2,
@@ -22,9 +22,9 @@
         font-family: Courier New;
         font-size: 20px;
         padding: 5px;
-        display:inline-block;
-        vertical-align:top;
-        margin-left:50px;
+        display: inline-block;
+        vertical-align: top;
+        margin-left: 50px;
       }
       .box1 {
         background: linear-gradient(to top right, blue 20%, red);
@@ -92,7 +92,8 @@
         /* repeating-radial-gradient(); will repeat but i didn't use because it didn't look good.. */
         background: radial-gradient(
           /* circle at top/bottom/left/right/top left/bottom right/90%(from left) 10%(from top) etc... */
-          farthest-corner at 30% 40%/*these two values define the starting point of it width,height*/,
+          farthest-corner at 30% 40%
+            /*these two values define the starting point of it width,height*/,
           /* closest-side/closest-corner/farthest-corner/farthest-side at .... */
           red 1%,
           blue 85%
@@ -106,56 +107,80 @@
         );
       }
       .box6:hover {
-        background: conic-gradient(from 45deg,red,orange,yellow,rgb(0, 191, 255), blue);
+        background: conic-gradient(
+          from 45deg,
+          red,
+          orange,
+          yellow,
+          rgb(0, 191, 255),
+          blue
+        );
       }
-      .box6{
-        background:conic-gradient(from 25deg at 30% 50%,darkblue,blue,skyblue,lightblue,lightpink,white);
-        font-size:25px;
+      .box6 {
+        background: conic-gradient(
+          from 25deg at 30% 50%,
+          darkblue,
+          blue,
+          skyblue,
+          lightblue,
+          lightpink,
+          white
+        );
+        font-size: 25px;
       }
-      p{
-        font-family:Times New Roman;
-        font-size:7vh;
-        font-weight:bolder;
-        text-align:center;
-        color:transparent;
-        background:linear-gradient(to right,red,blue,cyan,orange);
-        display:inline;
-        position:absolute;/*position relative only helps to add position abosolute other than that it has no effect */
-        left:400px;
-        top:800px;
-        background-clip:text;/*clips background to text shape size*/
-        -webkit-background-clip:text;/*so it works on all websites*/
+      p {
+        font-family: Times New Roman;
+        font-size: 7vh;
+        font-weight: bolder;
+        text-align: center;
+        color: transparent;
+        background: linear-gradient(to right, red, blue, cyan, orange);
+        display: block; /*position relative only helps to add position abosolute other than that it has no effect */
+        background-clip: text; /*clips background to text shape size*/
+        -webkit-background-clip: text; /*so it works on all websites*/
         /* -webkit-text-stroke:2px white; */
-        background-size:300%;
-        animation: nameaa 4s linear/*ease in/ ease out/ease*/ infinite;
+        background-size: 300%;
+        animation: nameaa 4s linear /*ease in/ ease out/ease*/ infinite;
       }
-      @keyframes nameaa{
+      @keyframes nameaa {
         /*you can also add 0%{finter:hue-rotate(0deg);}-- but no need and nickname importnat from=0%=from and to=100%=to*/
-        100%{
-          filter:hue-rotate(360deg);
+        100% {
+          filter: hue-rotate(360deg);
         }
       }
-      .animated{
-        width:900px;
-        height:400px;
-        background:linear-gradient(55deg,red,orange,yellow,lightgreen,skyblue,blue,darkblue,blue,red,orange,yellow,lightgreen);
-        position:absolute;
-        top:1400px;
-        left:400px;
-        border:20px solid white;
-        border-radius:80px;
-        background-size:500%;/*definately the background widht, height is going to increase but animation will help us to show all the parts which are hidden i think you understand */
+      .animated {
+        width: 900px;
+        height: 400px;
+        background: linear-gradient(
+          55deg,
+          red,
+          orange,
+          yellow,
+          lightgreen,
+          skyblue,
+          blue,
+          darkblue,
+          blue,
+          red,
+          orange,
+          yellow,
+          lightgreen
+        );
+        display: block;
+        border: 20px solid white;
+        border-radius: 80px;
+        background-size: 500%; /*definately the background widht, height is going to increase but animation will help us to show all the parts which are hidden i think you understand */
         animation: gradi 8s linear infinite;
       }
-      @keyframes gradi{
-        0%/*at what point of animation*/{
-          background-position:0% 0%;/*what part of background will be shown width,height*/
+      @keyframes gradi {
+        0%/*at what point of animation*/ {
+          background-position: 0% 0%; /*what part of background will be shown width,height*/
         }
-        50%{
-          background-position:50% 0%;
+        50% {
+          background-position: 50% 0%;
         }
-        100%{
-          background-position:100% 0%;
+        100% {
+          background-position: 100% 0%;
         }
       }
     </style>
@@ -177,8 +202,6 @@
     <!-- <br><i><span><strong><bold> -->
     <p>Asmit & Brishank</p>
 
-
-    <div class="animated">
-    </div>
+    <div class="animated"></div>
   </body>
 </html>
